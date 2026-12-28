@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All portfolio copy, project data, links and screenshot mappings live in `src/content/portfolio.ts`; components only render it. Why: content changes stay in one file.
+- The page is a single route (`src/routes/index.tsx`) with hash-anchored sections. Why: it is a one-page portfolio.
