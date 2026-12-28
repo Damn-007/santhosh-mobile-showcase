@@ -203,7 +203,6 @@ function Index() {
           <div id="resume" className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-5">
             <ActionLink href={`mailto:${contact.email}`} label="Email Me" />
             <ActionLink href={links.github} label="GitHub" external />
-            <ActionLink href={links.linkedin} label="LinkedIn" external />
             <ActionLink href={links.resume} label="Download Resume" download={links.resumeFileName} />
           </div>
         </Section>
