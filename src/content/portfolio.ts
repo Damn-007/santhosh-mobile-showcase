@@ -23,7 +23,7 @@ export type Project = {
 
 // Edit these once the real profile links are available. Empty = shown as "not added yet".
 export const links = {
-  github: "",
+  github: "https://github.com/Damn-007",
   linkedin: "",
   resume: resume.url,
   resumeFileName: "Santhosh_Kumar_B_Flutter_Developer.pdf",
