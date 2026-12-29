@@ -1,7 +1,7 @@
 
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-const BASE = process.env.GITHUB_ACTIONS
+export const BASE = process.env.GITHUB_ACTIONS
   ? "/santhosh-mobile-showcase/"
   : "/";
 
