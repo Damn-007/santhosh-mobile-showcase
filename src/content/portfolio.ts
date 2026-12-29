@@ -4,9 +4,15 @@ import gc4 from "@/assets/globalcell4.webp.asset.json";
 import bm1 from "@/assets/beemeet1.webp.asset.json";
 import bm2 from "@/assets/beemeet2.webp.asset.json";
 import bm3 from "@/assets/beemeet3.webp.asset.json";
-import pr1 from "@/assets/prediction1.png.asset.json";
-import pr2 from "@/assets/prediction2.png.asset.json";
-import pr3 from "@/assets/prediction3.png.asset.json";
+import pr1 from "@/assets/prediction1.jpg.asset.json";
+import pr2 from "@/assets/prediction2.jpg.asset.json";
+import pr3 from "@/assets/prediction3.jpg.asset.json";
+import sp1 from "@/assets/safepal1.jpg.asset.json";
+import sp2 from "@/assets/safepal2.jpg.asset.json";
+import sp3 from "@/assets/safepal3.jpg.asset.json";
+import zx1 from "@/assets/zenx1.jpg.asset.json";
+import zx2 from "@/assets/zenx2.jpg.asset.json";
+import zx3 from "@/assets/zenx3.jpg.asset.json";
 import resume from "@/assets/resume.pdf.asset.json";
 
 export type Shot = { src: string; alt: string; width: number; height: number };
@@ -21,9 +27,9 @@ export type Project = {
   shots?: Shot[];
 };
 
-// Edit these once the real profile links are available. Empty = shown as "not added yet".
 export const links = {
   github: "https://github.com/Damn-007",
+  linkedin: "https://www.linkedin.com/in/santhosh-kumar-042858290/",
   resume: resume.url,
   resumeFileName: "Santhosh_Kumar_B_Flutter_Developer.pdf",
 };
@@ -42,7 +48,7 @@ export const experience = {
   duration: "December 2024 – December 2026",
   location: "Madurai, India",
   points: [
-    "Developed and maintained 5+ cross-platform mobile applications using Flutter and Dart across blockchain, fintech, real-time communication and e-commerce domains.",
+    "Developed and maintained 8+ cross-platform mobile applications using Flutter and Dart across blockchain, fintech, real-time communication and e-commerce domains.",
     "Integrated REST APIs, gRPC, WebSockets and Socket.IO for backend communication, real-time data synchronization, authentication and application workflows.",
     "Implemented state management using GetX, BLoC, Provider and Riverpod, following Clean Architecture principles.",
     "Developed real-time messaging, audio/video calling and video conferencing features using WebRTC and third-party communication SDKs.",
@@ -132,7 +138,7 @@ export const projects: Project[] = [
     stack: ["Flutter", "Dart", "LiveKit", "WebRTC", "Firebase Cloud Messaging", "GetX"],
   },
   {
-    name: "HRA, OpenBursa and GlobalExchange",
+    name: "ZenX and GlobalExchange",
     category: "Cryptocurrency Exchange Application",
     overview:
       "Flutter-based cryptocurrency exchange applications supporting spot, futures and margin trading with real-time market feeds, live order books and responsive trading interfaces.",
@@ -152,6 +158,11 @@ export const projects: Project[] = [
       "Implemented order execution modules and portfolio monitoring.",
     ],
     stack: ["Flutter", "Dart", "REST APIs", "Socket.IO", "WebSockets", "GetX"],
+    shots: [
+      { src: zx1.url, alt: "ZenX screenshot 1", width: 843, height: 1920 },
+      { src: zx2.url, alt: "ZenX screenshot 2", width: 843, height: 1920 },
+      { src: zx3.url, alt: "ZenX screenshot 3", width: 843, height: 1920 },
+    ],
   },
   {
     name: "GlobalWallet",
@@ -197,9 +208,9 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "REST APIs", "GetX"],
     shots: [
-      { src: pr1.url, alt: "PredictU Clone screenshot 1", width: 356, height: 777 },
-      { src: pr2.url, alt: "PredictU Clone screenshot 2", width: 352, height: 771 },
-      { src: pr3.url, alt: "PredictU Clone screenshot 3", width: 355, height: 775 },
+      { src: pr1.url, alt: "PredictU Clone screenshot 1", width: 720, height: 1544 },
+      { src: pr2.url, alt: "PredictU Clone screenshot 2", width: 720, height: 1544 },
+      { src: pr3.url, alt: "PredictU Clone screenshot 3", width: 720, height: 1544 },
     ],
   },
   {
@@ -227,6 +238,11 @@ export const projects: Project[] = [
       "Developed slippage configuration and transaction review and confirmation workflows.",
     ],
     stack: ["Flutter", "Dart", "Blockchain APIs", "Secure Storage", "QR Code Integration"],
+    shots: [
+      { src: sp1.url, alt: "SafePal Clone screenshot 1", width: 298, height: 639 },
+      { src: sp2.url, alt: "SafePal Clone screenshot 2", width: 720, height: 1544 },
+      { src: sp3.url, alt: "SafePal Clone screenshot 3", width: 720, height: 1544 },
+    ],
   },
   {
     name: "Blinkit Clone",
