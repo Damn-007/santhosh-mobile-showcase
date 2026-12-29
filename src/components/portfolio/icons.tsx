@@ -14,13 +14,27 @@ export function HeroIcons() {
   const line = "size-5";
   return (
     <ul className="flex flex-wrap items-center gap-6 text-muted-foreground">
-      <li><Brand path={siFlutter.path} label="Flutter" /></li>
-      <li><Brand path={siDart.path} label="Dart" /></li>
-      <li><Brand path={siFirebase.path} label="Firebase" /></li>
-      <li title="REST APIs"><Braces className={line} strokeWidth={1.5} aria-label="REST APIs" /></li>
-      <li title="gRPC"><Network className={line} strokeWidth={1.5} aria-label="gRPC" /></li>
-      <li title="WebSockets"><Cable className={line} strokeWidth={1.5} aria-label="WebSockets" /></li>
-      <li title="GetX"><Zap className={line} strokeWidth={1.5} aria-label="GetX" /></li>
+      <li>
+        <Brand path={siFlutter.path} label="Flutter" />
+      </li>
+      <li>
+        <Brand path={siDart.path} label="Dart" />
+      </li>
+      <li>
+        <Brand path={siFirebase.path} label="Firebase" />
+      </li>
+      <li title="REST APIs">
+        <Braces className={line} strokeWidth={1.5} role="img" aria-label="REST APIs" />
+      </li>
+      <li title="gRPC">
+        <Network className={line} strokeWidth={1.5} role="img" aria-label="gRPC" />
+      </li>
+      <li title="WebSockets">
+        <Cable className={line} strokeWidth={1.5} role="img" aria-label="WebSockets" />
+      </li>
+      <li title="GetX">
+        <Zap className={line} strokeWidth={1.5} role="img" aria-label="GetX" />
+      </li>
     </ul>
   );
 }

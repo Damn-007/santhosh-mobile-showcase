@@ -13,9 +13,20 @@ import sp3 from "@/assets/safepal3.jpg.asset.json";
 import zx1 from "@/assets/zenx1.jpg.asset.json";
 import zx2 from "@/assets/zenx2.jpg.asset.json";
 import zx3 from "@/assets/zenx3.jpg.asset.json";
+import bm2s from "@/assets/beemeet2-small.webp.asset.json";
+import bm3s from "@/assets/beemeet3-small.webp.asset.json";
+import pr1s from "@/assets/prediction1-small.webp.asset.json";
+import pr2s from "@/assets/prediction2-small.webp.asset.json";
+import pr3s from "@/assets/prediction3-small.webp.asset.json";
+import sp2s from "@/assets/safepal2-small.webp.asset.json";
+import sp3s from "@/assets/safepal3-small.webp.asset.json";
+import zx1s from "@/assets/zenx1-small.webp.asset.json";
+import zx2s from "@/assets/zenx2-small.webp.asset.json";
+import zx3s from "@/assets/zenx3-small.webp.asset.json";
 import resume from "@/assets/resume.pdf.asset.json";
 
-export type Shot = { src: string; alt: string; width: number; height: number };
+/** `src` is the original file (fullscreen preview); `thumb` is a lighter copy for the gallery strip. */
+export type Shot = { src: string; thumb?: string; alt: string; width: number; height: number };
 
 export type Project = {
   name: string;
@@ -81,9 +92,24 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "WebRTC", "WebSockets", "GetX", "E2EE"],
     shots: [
-      { src: gc2.url, alt: "GlobalCell.chat screenshot 1", width: 374, height: 811 },
-      { src: gc3.url, alt: "GlobalCell.chat screenshot 2", width: 378, height: 817 },
-      { src: gc4.url, alt: "GlobalCell.chat screenshot 3", width: 368, height: 808 },
+      {
+        src: gc2.url,
+        alt: "GlobalCell.chat messages list with recent conversations",
+        width: 374,
+        height: 811,
+      },
+      {
+        src: gc3.url,
+        alt: "GlobalCell.chat message actions menu with reactions, reply, copy, translate and pin",
+        width: 378,
+        height: 817,
+      },
+      {
+        src: gc4.url,
+        alt: "GlobalCell.chat group video call with four participants",
+        width: 368,
+        height: 808,
+      },
     ],
   },
   {
@@ -108,9 +134,26 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "WebRTC", "Socket.IO", "GetX"],
     shots: [
-      { src: bm1.url, alt: "Bee Meet screenshot 1", width: 221, height: 471 },
-      { src: bm2.url, alt: "Bee Meet screenshot 2", width: 854, height: 1783 },
-      { src: bm3.url, alt: "Bee Meet screenshot 3", width: 854, height: 1783 },
+      {
+        src: bm1.url,
+        alt: "Bee Meet join meeting screen with a meeting ID field",
+        width: 221,
+        height: 471,
+      },
+      {
+        src: bm2.url,
+        thumb: bm2s.url,
+        alt: "Bee Meet video call with two participants and call controls",
+        width: 854,
+        height: 1783,
+      },
+      {
+        src: bm3.url,
+        thumb: bm3s.url,
+        alt: "Bee Meet in-call messages chat",
+        width: 854,
+        height: 1783,
+      },
     ],
   },
   {
@@ -159,9 +202,27 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "REST APIs", "Socket.IO", "WebSockets", "GetX"],
     shots: [
-      { src: zx1.url, alt: "ZenX screenshot 1", width: 843, height: 1920 },
-      { src: zx2.url, alt: "ZenX screenshot 2", width: 843, height: 1920 },
-      { src: zx3.url, alt: "ZenX screenshot 3", width: 843, height: 1920 },
+      {
+        src: zx1.url,
+        thumb: zx1s.url,
+        alt: "ZenX home screen with quick actions and a coin ranking list",
+        width: 843,
+        height: 1920,
+      },
+      {
+        src: zx2.url,
+        thumb: zx2s.url,
+        alt: "ZenX ETH/BTC trading screen with order book and buy panel",
+        width: 843,
+        height: 1920,
+      },
+      {
+        src: zx3.url,
+        thumb: zx3s.url,
+        alt: "ZenX market metrics dashboard with market index, market cap and trading volume charts",
+        width: 843,
+        height: 1920,
+      },
     ],
   },
   {
@@ -208,9 +269,27 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "REST APIs", "GetX"],
     shots: [
-      { src: pr1.url, alt: "PredictU Clone screenshot 1", width: 720, height: 1544 },
-      { src: pr2.url, alt: "PredictU Clone screenshot 2", width: 720, height: 1544 },
-      { src: pr3.url, alt: "PredictU Clone screenshot 3", width: 720, height: 1544 },
+      {
+        src: pr1.url,
+        thumb: pr1s.url,
+        alt: "PredictU Clone markets screen with categories and a featured market",
+        width: 720,
+        height: 1544,
+      },
+      {
+        src: pr2.url,
+        thumb: pr2s.url,
+        alt: "PredictU Clone BNB 5-minute market with price chart and Up and Down trading buttons",
+        width: 720,
+        height: 1544,
+      },
+      {
+        src: pr3.url,
+        thumb: pr3s.url,
+        alt: "PredictU Clone Whale Watch screen with market flow and filters",
+        width: 720,
+        height: 1544,
+      },
     ],
   },
   {
@@ -239,9 +318,26 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "Blockchain APIs", "Secure Storage", "QR Code Integration"],
     shots: [
-      { src: sp1.url, alt: "SafePal Clone screenshot 1", width: 298, height: 639 },
-      { src: sp2.url, alt: "SafePal Clone screenshot 2", width: 720, height: 1544 },
-      { src: sp3.url, alt: "SafePal Clone screenshot 3", width: 720, height: 1544 },
+      {
+        src: sp1.url,
+        alt: "SafePal Clone wallet home with portfolio balance and coin list",
+        width: 298,
+        height: 639,
+      },
+      {
+        src: sp2.url,
+        thumb: sp2s.url,
+        alt: "SafePal Clone coin market list with categories and prices",
+        width: 720,
+        height: 1544,
+      },
+      {
+        src: sp3.url,
+        thumb: sp3s.url,
+        alt: "SafePal Clone ETH wallet screen with actions and transactions",
+        width: 720,
+        height: 1544,
+      },
     ],
   },
   {

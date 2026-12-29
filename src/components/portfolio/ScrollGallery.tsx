@@ -91,11 +91,22 @@ export function ScrollGallery({ title, shots }: { title: string; shots: Shot[] }
     };
   }, [linked]);
 
+  // Keyboard users: when a screenshot off to the side receives focus, scroll the page to the
+  // point where the pinned strip shows it.
+  const revealOnFocus = (el: HTMLElement, i: number) => {
+    const wrap = wrapRef.current;
+    if (!linked || !wrap || !el.matches(":focus-visible")) return;
+    const range = wrap.offsetHeight - window.innerHeight;
+    const progress = shots.length > 1 ? i / (shots.length - 1) : 0;
+    const top = wrap.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + progress * range, behavior: "auto" });
+  };
+
   const total = String(shots.length).padStart(2, "0");
 
   return (
     <div ref={wrapRef} className="relative mt-12" data-testid={`gallery-${title}`}>
-      <div className={linked ? "sticky top-0 flex h-screen items-center" : ""}>
+      <div className={linked ? "sticky top-0 flex h-dvh items-center" : ""}>
         <div className="grid w-full gap-6 md:grid-cols-[170px_minmax(0,1fr)] md:items-center md:gap-10">
           <div>
             <p className="label-caps text-subtle">Screens</p>
@@ -122,7 +133,7 @@ export function ScrollGallery({ title, shots }: { title: string; shots: Shot[] }
             ref={viewportRef}
             className={
               linked
-                ? "overflow-hidden"
+                ? "overflow-clip"
                 : "no-scrollbar -mx-6 snap-x snap-mandatory overflow-x-auto px-6"
             }
           >
@@ -139,11 +150,12 @@ export function ScrollGallery({ title, shots }: { title: string; shots: Shot[] }
                   key={shot.src}
                   type="button"
                   onClick={() => setOpen(i)}
-                  aria-label={`Open ${shot.alt} fullscreen`}
+                  onFocus={(e) => revealOnFocus(e.currentTarget, i)}
+                  aria-label={`View fullscreen: ${shot.alt}`}
                   className="group shrink-0 cursor-zoom-in snap-center rounded-xl transition-opacity duration-150 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground"
                 >
                   <img
-                    src={shot.src}
+                    src={shot.thumb ?? shot.src}
                     alt={shot.alt}
                     width={shot.width}
                     height={shot.height}

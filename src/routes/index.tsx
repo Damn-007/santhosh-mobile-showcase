@@ -29,6 +29,9 @@ const title = "Santhosh Kumar — Flutter Developer & Mobile Application Enginee
 const description =
   "Flutter Developer with 2+ years of experience building cross-platform apps: blockchain, real-time communication, crypto exchanges and multi-chain wallets.";
 
+// Public address of the site, used for the canonical link.
+const siteUrl = "https://santhosh-mobile-showcase.lovable.app/";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -37,7 +40,33 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+    links: [{ rel: "canonical", href: siteUrl }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: contact.name,
+          jobTitle: "Flutter Developer",
+          url: siteUrl,
+          email: `mailto:${contact.email}`,
+          telephone: contact.phoneHref,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Pudukkottai",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          },
+          worksFor: { "@type": "Organization", name: experience.company },
+          sameAs: [links.github, links.linkedin],
+        }),
+      },
     ],
   }),
   component: Index,
@@ -70,16 +99,22 @@ const quietLink =
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#content"
+        className="label-caps sr-only rounded-md border border-border bg-background px-4 py-2 text-foreground focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-[70]"
+      >
+        Skip to content
+      </a>
       <div className="page-frame" aria-hidden="true" />
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
-        <div className={`${shell} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4`}>
-          <a href="#top" className="text-[13px] font-medium tracking-tight text-foreground">
+        <div className={`${shell} flex flex-wrap items-center justify-between gap-x-6 py-2`}>
+          <a href="#top" className="py-2 text-[13px] font-medium tracking-tight text-foreground">
             Santhosh Kumar<span className="text-muted-foreground">.</span>
           </a>
           <nav aria-label="Sections" className="flex items-center gap-5 sm:gap-7">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className={`${quietLink} text-subtle`}>
+              <a key={item.href} href={item.href} className={`${quietLink} py-2 text-subtle`}>
                 {item.label}
               </a>
             ))}
@@ -88,7 +123,10 @@ function Index() {
       </header>
 
       <main id="top">
-        <section className={`${shell} flex min-h-screen flex-col justify-center pt-28 pb-20`}>
+        <section
+          id="content"
+          className={`${shell} flex min-h-dvh flex-col justify-center pt-28 pb-20`}
+        >
           <h1 className="display text-[clamp(2.25rem,6.2vw,4.25rem)] text-foreground">
             Flutter Developer
             <br />
@@ -130,7 +168,9 @@ function Index() {
                 key={point}
                 className="grid grid-cols-[2.5rem_minmax(0,1fr)] border-b border-border py-5"
               >
-                <span className="label-caps pt-1 text-subtle">{String(i + 1).padStart(2, "0")}</span>
+                <span className="label-caps pt-1 text-subtle">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span className="text-[15px] leading-relaxed text-muted-foreground">{point}</span>
               </li>
             ))}
@@ -148,7 +188,7 @@ function Index() {
           ))}
         </div>
 
-        <Section id="stack" label="Tech Stack">
+        <Section id="stack" label="Tech Stack" heading>
           <div className="grid gap-x-12 sm:grid-cols-2">
             {stackGroups.map((group) => {
               const Icon = stackIcons[group.title] ?? Code2;
@@ -213,7 +253,11 @@ function Index() {
                 </svg>
               }
             />
-            <ActionLink href={links.resume} label="Download Resume" download={links.resumeFileName} />
+            <ActionLink
+              href={links.resume}
+              label="Download Resume"
+              download={links.resumeFileName}
+            />
           </div>
         </Section>
       </main>
@@ -228,10 +272,22 @@ function Index() {
   );
 }
 
-function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+function Section({
+  id,
+  label,
+  heading,
+  children,
+}: {
+  id: string;
+  label: string;
+  /** Render the label as the section's heading when the section has no large title of its own. */
+  heading?: boolean;
+  children: ReactNode;
+}) {
+  const Label = heading ? "h2" : "p";
   return (
     <section id={id} className={`${shell} pt-28 pb-4 sm:pt-36`}>
-      <p className="label-caps mb-8 text-subtle">{label}</p>
+      <Label className="label-caps mb-8 text-subtle">{label}</Label>
       {children}
     </section>
   );
@@ -275,6 +331,7 @@ function ActionLink({
     >
       {icon}
       {label}
+      {external && <span className="sr-only"> (opens in a new tab)</span>}
       <ArrowRight
         className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
         strokeWidth={1.5}
