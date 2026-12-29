@@ -1,29 +1,47 @@
-import gc2 from "@/assets/globalcell2.webp.asset.json";
-import gc3 from "@/assets/globalcell3.webp.asset.json";
-import gc4 from "@/assets/globalcell4.webp.asset.json";
-import bm1 from "@/assets/beemeet1.webp.asset.json";
-import bm2 from "@/assets/beemeet2.webp.asset.json";
-import bm3 from "@/assets/beemeet3.webp.asset.json";
-import pr1 from "@/assets/prediction1.jpg.asset.json";
-import pr2 from "@/assets/prediction2.jpg.asset.json";
-import pr3 from "@/assets/prediction3.jpg.asset.json";
-import sp1 from "@/assets/safepal1.jpg.asset.json";
-import sp2 from "@/assets/safepal2.jpg.asset.json";
-import sp3 from "@/assets/safepal3.jpg.asset.json";
-import zx1 from "@/assets/zenx1.jpg.asset.json";
-import zx2 from "@/assets/zenx2.jpg.asset.json";
-import zx3 from "@/assets/zenx3.jpg.asset.json";
-import bm2s from "@/assets/beemeet2-small.webp.asset.json";
-import bm3s from "@/assets/beemeet3-small.webp.asset.json";
-import pr1s from "@/assets/prediction1-small.webp.asset.json";
-import pr2s from "@/assets/prediction2-small.webp.asset.json";
-import pr3s from "@/assets/prediction3-small.webp.asset.json";
-import sp2s from "@/assets/safepal2-small.webp.asset.json";
-import sp3s from "@/assets/safepal3-small.webp.asset.json";
-import zx1s from "@/assets/zenx1-small.webp.asset.json";
-import zx2s from "@/assets/zenx2-small.webp.asset.json";
-import zx3s from "@/assets/zenx3-small.webp.asset.json";
-import resume from "@/assets/resume.pdf.asset.json";
+
+const asset = (filename: string) =>
+  `${import.meta.env.BASE_URL}assets/${filename}`;
+
+const gc2 = { url: asset("globalcell2.webp") };
+const gc3 = { url: asset("globalcell3.webp") };
+const gc4 = { url: asset("globalcell4.webp") };
+
+const bm1 = { url: asset("beemeet1.webp") };
+const bm2 = { url: asset("beemeet2.webp") };
+const bm3 = { url: asset("beemeet3.webp") };
+
+const pr1 = { url: asset("prediction1.jpg") };
+const pr2 = { url: asset("prediction2.jpg") };
+const pr3 = { url: asset("prediction3.jpg") };
+
+const sp1 = { url: asset("safepal1.jpg") };
+const sp2 = { url: asset("safepal2.jpg") };
+const sp3 = { url: asset("safepal3.jpg") };
+
+const zx1 = { url: asset("zenx1.jpg") };
+const zx2 = { url: asset("zenx2.jpg") };
+const zx3 = { url: asset("zenx3.jpg") };
+
+// Use original screenshots as thumbnails.
+// Separate small thumbnail files are not currently available.
+const bm2s = { url: asset("beemeet2.webp") };
+const bm3s = { url: asset("beemeet3.webp") };
+
+const pr1s = { url: asset("prediction1.jpg") };
+const pr2s = { url: asset("prediction2.jpg") };
+const pr3s = { url: asset("prediction3.jpg") };
+
+const sp2s = { url: asset("safepal2.jpg") };
+const sp3s = { url: asset("safepal3.jpg") };
+
+const zx1s = { url: asset("zenx1.jpg") };
+const zx2s = { url: asset("zenx2.jpg") };
+const zx3s = { url: asset("zenx3.jpg") };
+
+const resume = {
+  url: asset("Santhosh_Kumar_B_Flutter_Developer.pdf"),
+};
+
 
 /** `src` is the original file (fullscreen preview); `thumb` is a lighter copy for the gallery strip. */
 export type Shot = { src: string; thumb?: string; alt: string; width: number; height: number };
