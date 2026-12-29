@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Shot } from "@/content/portfolio";
+import { Lightbox } from "./Lightbox";
 
 /**
  * Screenshot gallery.
@@ -13,6 +14,7 @@ export function ScrollGallery({ title, shots }: { title: string; shots: Shot[] }
   const barRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const [linked, setLinked] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 768px)");
@@ -132,22 +134,30 @@ export function ScrollGallery({ title, shots }: { title: string; shots: Shot[] }
                   : "flex w-max items-center gap-4"
               }
             >
-              {shots.map((shot) => (
-                <img
+              {shots.map((shot, i) => (
+                <button
                   key={shot.src}
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-[380px] w-auto shrink-0 snap-center rounded-xl border border-border object-contain transition-opacity duration-150 md:h-[min(50vh,420px)]"
-                />
+                  type="button"
+                  onClick={() => setOpen(i)}
+                  aria-label={`Open ${shot.alt} fullscreen`}
+                  className="group shrink-0 cursor-zoom-in snap-center rounded-xl transition-opacity duration-150 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-foreground"
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[380px] w-auto rounded-xl border border-border object-contain transition-colors duration-300 group-hover:border-foreground/50 md:h-[min(50vh,420px)]"
+                  />
+                </button>
               ))}
             </div>
           </div>
         </div>
       </div>
+      <Lightbox title={title} shots={shots} index={open} onIndexChange={setOpen} />
     </div>
   );
 }
